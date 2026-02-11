@@ -1,13 +1,10 @@
 import { Link } from 'react-router-dom';
 import type { Product } from '../types/product';
+import { BASE_URL } from "../../../infrastructure/apiClient";
 
-interface ProductCardProps {
-  product: Product;
-}
-
-export default function ProductCard({ product }: ProductCardProps) {
+  export default function ProductCard({ product }: { product: Product }) {
   const primaryImage = product.images?.find(img => img.isPrimary) || product.images?.[0];
-  const imageUrl = primaryImage ? `http://localhost:5112/${primaryImage.location}` : '/placeholder.png';
+  const imageUrl = primaryImage ? `${BASE_URL}/${primaryImage.location}` : '/placeholder.png';
 
   return (
     <div className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow flex flex-col h-full">
@@ -18,7 +15,6 @@ export default function ProductCard({ product }: ProductCardProps) {
           className="max-h-full max-w-full object-contain"
         />
       </div>
-
       <div className="p-4 flex flex-col flex-1">
         <div className="flex-1"> 
           <h3 className="text-lg font-semibold text-gray-900 mb-2">

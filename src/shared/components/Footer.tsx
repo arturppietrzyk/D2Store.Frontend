@@ -25,7 +25,6 @@ export default function Footer() {
             </a>
           </div>
         </div>
-
         <div>
           <h4 className="text-lg font-semibold mb-4 text-blue-400">Pages</h4>
           <ul className="space-y-2 text-sm text-gray-400">
@@ -34,7 +33,6 @@ export default function Footer() {
             <li><Link to="/contact" className="hover:text-white transition-colors">Contact</Link></li>
           </ul>
         </div>
-
         <div>
           <h4 className="text-lg font-semibold mb-4 text-blue-400">Contact Info</h4>
           <p className="text-sm text-gray-400 space-y-2">

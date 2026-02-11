@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ShoppingCart, User, LogOut, Settings, UserPlus, LogIn } from 'lucide-react';
+import { ShoppingBasket, User, LogOut, Settings, UserPlus, LogIn } from 'lucide-react';
 import { useAuth } from "../../infrastructure/authContext";
 
 export default function Navbar() {
@@ -40,8 +40,8 @@ export default function Navbar() {
             </div>
           </div>
           <div className="flex items-center space-x-4">
-            <Link to="/cart" className="p-2 text-gray-700 hover:bg-gray-100 rounded-full transition relative">
-              <ShoppingCart className="h-6 w-6" />
+            <Link to="/basket" className="p-2 text-gray-700 hover:bg-gray-100 rounded-full transition relative">
+              <ShoppingBasket className="h-6 w-6" />
             </Link>
             <div className="relative" ref={dropdownRef}>
               <button
@@ -54,15 +54,15 @@ export default function Navbar() {
                 <div className="absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-xl shadow-2xl py-2 z-50 animate-in fade-in slide-in-from-top-2 duration-200">
                   {isLoggedIn ? (
                     <>
-                      <Link 
-                        to="/account" 
-                        onClick={() => setIsDropdownOpen(false)} 
+                      <Link
+                        to="/account"
+                        onClick={() => setIsDropdownOpen(false)}
                         className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition"
                       >
                         <Settings className="h-4 w-4 mr-2" /> My Account
                       </Link>
-                      <button 
-                        onClick={handleManualLogout} 
+                      <button
+                        onClick={handleManualLogout}
                         className="w-full flex items-center px-4 py-2 text-sm text-red-600 hover:bg-red-50 cursor-pointer transition"
                       >
                         <LogOut className="h-4 w-4 mr-2" /> Logout
@@ -70,16 +70,16 @@ export default function Navbar() {
                     </>
                   ) : (
                     <>
-                      <Link 
-                        to="/login" 
-                        onClick={() => setIsDropdownOpen(false)} 
+                      <Link
+                        to="/login"
+                        onClick={() => setIsDropdownOpen(false)}
                         className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition"
                       >
                         <LogIn className="h-4 w-4 mr-2" /> Login
                       </Link>
-                      <Link 
-                        to="/register" 
-                        onClick={() => setIsDropdownOpen(false)} 
+                      <Link
+                        to="/register"
+                        onClick={() => setIsDropdownOpen(false)}
                         className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition"
                       >
                         <UserPlus className="h-4 w-4 mr-2" /> Register

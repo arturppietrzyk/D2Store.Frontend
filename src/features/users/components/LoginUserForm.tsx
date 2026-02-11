@@ -1,25 +1,24 @@
 import { useState } from "react";
 import { loginUser } from "../services/loginUser";
-//import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import { useAuth } from "../../../infrastructure/authContext";
 
 function LoginForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
-  //const navigate = useNavigate();
+  const { login } = useAuth();
+  const navigate = useNavigate();
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setMessage("");
-
     try {
       const data = await loginUser({ email, password });
-      localStorage.setItem("accessToken", data.accessToken);
-      localStorage.setItem("expiresAt", data.expiresAt);
+      login(data.accessToken, data.expiresAt);
       setMessage("✅ Login successful!");
-      window.location.href = "/";
-      //navigate("/");
+      navigate("/");
     } catch (err: unknown) {
       if (axios.isAxiosError(err)) {
         const status = err.response?.status;

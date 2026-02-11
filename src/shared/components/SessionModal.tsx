@@ -1,4 +1,5 @@
 import { LogIn, Home } from 'lucide-react';
+import { useNavigate } from "react-router-dom";
 
 interface SessionModalProps {
   isOpen: boolean;
@@ -6,10 +7,11 @@ interface SessionModalProps {
 }
 
 export default function SessionModal({ isOpen, onClose }: SessionModalProps) {
+  const navigate = useNavigate();
   if (!isOpen) return null;
-
   const handleGoHome = () => {
-    window.location.href = "/";
+    navigate("/");
+    onClose();
   };
 
   return (

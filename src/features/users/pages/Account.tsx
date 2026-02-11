@@ -8,7 +8,6 @@ const Account = () => {
   return (
     <div className="max-w-6xl mx-auto p-6 min-h-screen">
       <h1 className="text-3xl font-bold mb-8 text-gray-800">My Account</h1>
-      
       <div className="flex flex-col md:flex-row gap-8">
         <aside className="w-full md:w-1/4">
           <nav className="flex flex-col space-y-2">

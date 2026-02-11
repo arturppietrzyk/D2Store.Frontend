@@ -41,7 +41,6 @@ const ProfileForm = () => {
                 if (axios.isAxiosError(err)) {
                     const status = err.response?.status;
                     const serverErrorMessage = err.response?.data?.message;
-
                     if (status && [400, 403, 404, 500].includes(status)) {
                         setError((serverErrorMessage));
                     } else {

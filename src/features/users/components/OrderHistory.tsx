@@ -3,14 +3,14 @@ import { GetOrdersForUser } from "../services/getOrdersForUser";
 import { getUserIdFromToken } from "../../../utils/jwtDecoder";
 import type { Order } from '../types/order';
 import axios from "axios";
+import { BASE_URL } from "../../../infrastructure/apiClient";
 
 const OrderHistory = () => {
   const [orders, setOrders] = useState<Order[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const currentUserId = getUserIdFromToken();
-  const imageUrl = "http://localhost:5112/"; 
-  
+  const imageUrl = BASE_URL; 
   useEffect(() => {
     const fetchOrders = async () => {
       if (!currentUserId) {
@@ -40,17 +40,14 @@ const OrderHistory = () => {
   return (
     <div className="max-w-5xl mx-auto p-4">
       <h2 className="text-2xl font-bold mb-6 text-gray-800">Your Orders</h2>
-
       {error && (
         <div className="mb-6 p-4 bg-red-100 text-red-700 rounded-lg border border-red-200">
           {error}
         </div>
       )}
-
       {!error && orders.length === 0 && (
         <p className="text-gray-500">You haven't placed any orders yet.</p>
       )}
-
       <div className="space-y-6">
         {orders.map((order) => (
           <div key={order.orderId} className="bg-white border border-gray-200 rounded-lg overflow-hidden shadow-sm">
