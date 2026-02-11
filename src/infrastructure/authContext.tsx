@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 
 interface AuthContextType {
   isLoggedIn: boolean;
+  login: (token: string, expires: string) => void;
   logout: () => void;
 }
 
@@ -12,6 +13,12 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [isLoggedIn, setIsLoggedIn] = useState(!!localStorage.getItem("accessToken"));
   const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const login = (token: string, expires: string) => {
+    localStorage.setItem("accessToken", token);
+    localStorage.setItem("expiresAt", expires);
+    setIsLoggedIn(true);
+  };
 
   const logout = () => {
     localStorage.removeItem("accessToken");
@@ -30,11 +37,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <AuthContext.Provider value={{ isLoggedIn, logout }}>
+    <AuthContext.Provider value={{ isLoggedIn, login, logout }}>
       {children}
       <SessionModal isOpen={isModalOpen} onClose={() => {
         setIsModalOpen(false);
-        window.location.href = "/login";
       }} />
     </AuthContext.Provider>
   );

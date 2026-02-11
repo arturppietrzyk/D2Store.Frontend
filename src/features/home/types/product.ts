@@ -1,12 +1,12 @@
 import type { Category } from './category';
 
-export type ProductImage = {
+export interface ProductImage {
   productImageId: string;
   location: string;
   isPrimary: boolean;
 };
 
-export type Product = {
+export interface Product {
   productId: string;
   name: string;
   description: string;

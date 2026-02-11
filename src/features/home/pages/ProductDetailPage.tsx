@@ -2,8 +2,9 @@ import { useState, useEffect, useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { getProductById } from '../services/getProducts';
 import type { Product } from '../types/product';
-import { ShoppingCart, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ShoppingBasket, ChevronLeft, ChevronRight } from 'lucide-react';
 import axios from 'axios';
+import { BASE_URL } from "../../../infrastructure/apiClient";
 
 export default function ProductDetailsPage() {
   const { productId } = useParams<{ productId: string }>();
@@ -18,31 +19,30 @@ export default function ProductDetailsPage() {
       setLoading(false);
       return;
     }
-     const fetchProduct = async () => {
+    const fetchProduct = async () => {
       try {
         setLoading(true);
         const data = await getProductById(productId);
         setProduct(data);
         setError(null);
-        setCurrentImageIndex(0); 
+        setCurrentImageIndex(0);
       } catch (err: unknown) {
         if (axios.isAxiosError(err)) {
           const status = err.response?.status;
           const serverErrorMessage = err.response?.data?.message;
-
-         if (status && [400, 403, 404, 500].includes(status)) {
+          if (status && [400, 403, 404, 500].includes(status)) {
             setError((serverErrorMessage));
-          } else{
-            setError ("Loading the product failed. Please contact the admin.");
+          } else {
+            setError("Loading the product failed. Please contact the admin.");
           }
-        } else{
-            setError("An unexpected error occurred.")
+        } else {
+          setError("An unexpected error occurred.")
         }
         console.error(err);
       } finally {
         setLoading(false);
       }
-    };  
+    };
     fetchProduct();
   }, []);
 
@@ -57,22 +57,23 @@ export default function ProductDetailsPage() {
   }, [product]);
 
   const currentImage = sortedImages[currentImageIndex];
-  const imageUrl = currentImage 
-    ? `http://localhost:5112/${currentImage.location}`
+
+  const imageUrl = currentImage?.location
+    ? `${BASE_URL}${currentImage.location}`
     : '/placeholder.png';
 
   const goToPrevious = () => {
-    setCurrentImageIndex(prevIndex => 
+    setCurrentImageIndex(prevIndex =>
       prevIndex === 0 ? sortedImages.length - 1 : prevIndex - 1
     );
   };
 
   const goToNext = () => {
-    setCurrentImageIndex(prevIndex => 
+    setCurrentImageIndex(prevIndex =>
       prevIndex === sortedImages.length - 1 ? 0 : prevIndex + 1
     );
   };
-  
+
   const hasMultipleImages = sortedImages.length > 1;
 
   if (loading || error || !product) {
@@ -113,7 +114,7 @@ export default function ProductDetailsPage() {
     );
   }
 
-  const stockStatus = product.stockQuantity > 0 
+  const stockStatus = product.stockQuantity > 0
     ? (product.stockQuantity < 5 ? `Low Stock: Only ${product.stockQuantity} left` : 'In Stock')
     : 'Out of Stock';
 
@@ -128,11 +129,11 @@ export default function ProductDetailsPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
           <div className="flex flex-col items-center">
             <div className="w-full max-w-lg bg-gray-50 rounded-lg p-6 border border-gray-200 relative">
-              <div className="relative pt-[100%]"> 
-                <img 
-                  src={imageUrl} 
-                  alt={`${product.name} image ${currentImageIndex + 1}`} 
-                  className="absolute top-0 left-0 w-full h-full object-contain" 
+              <div className="relative pt-[100%]">
+                <img
+                  src={imageUrl}
+                  alt={`${product.name} image ${currentImageIndex + 1}`}
+                  className="absolute top-0 left-0 w-full h-full object-contain"
                 />
               </div>
               {hasMultipleImages && (
@@ -160,16 +161,15 @@ export default function ProductDetailsPage() {
                   <button
                     key={index}
                     onClick={() => setCurrentImageIndex(index)}
-                    className={`w-16 h-16 border-2 rounded-lg overflow-hidden transition-all ${
-                      index === currentImageIndex 
-                        ? 'border-blue-600 p-0.5' 
+                    className={`w-16 h-16 border-2 rounded-lg overflow-hidden transition-all ${index === currentImageIndex
+                        ? 'border-blue-600 p-0.5'
                         : 'border-gray-300 hover:border-blue-300'
-                    }`}
+                      }`}
                   >
-                    <img 
-                      src={`http://localhost:5112/${img.location}`} 
-                      alt={`Thumbnail ${index + 1}`} 
-                      className="w-full h-full object-cover" 
+                    <img
+                      src={`${BASE_URL}${img.location}`}
+                      alt={`Thumbnail ${index + 1}`}
+                      className="w-full h-full object-cover"
                     />
                   </button>
                 ))}
@@ -199,23 +199,22 @@ export default function ProductDetailsPage() {
               </p>
             </div>
             <div className='pt-4'>
-              <button 
+              <button
                 className="w-full flex items-center justify-center bg-blue-600 text-white text-xl font-semibold py-3 px-8 rounded-xl hover:bg-blue-700 transition-colors shadow-lg disabled:bg-gray-400"
                 disabled={product.stockQuantity === 0}
               >
-                <ShoppingCart className="w-6 h-6 mr-3" />
-                {product.stockQuantity === 0 ? 'Out of Stock' : 'Add to Cart'}
+                <ShoppingBasket className="w-6 h-6 mr-3" />
+                {product.stockQuantity === 0 ? 'Out of Stock' : 'Add to Basket'}
               </button>
             </div>
             <div className="pt-6 border-t">
-                <h3 className="text-lg font-semibold text-gray-800 mb-3">Specifications</h3>
-                <ul className="text-sm text-gray-600 space-y-2">
-                    <li>**Model ID:** {product.productId}</li>
-                    <li>**Date Added:** {new Date(product.addedDate).toLocaleDateString()}</li>
-                    <li>**Last Updated:** {new Date(product.lastModified).toLocaleDateString()}</li>
-                </ul>
+              <h3 className="text-lg font-semibold text-gray-800 mb-3">Specifications</h3>
+              <ul className="text-sm text-gray-600 space-y-2">
+                <li>**Model ID:** {product.productId}</li>
+                <li>**Date Added:** {new Date(product.addedDate).toLocaleDateString()}</li>
+                <li>**Last Updated:** {new Date(product.lastModified).toLocaleDateString()}</li>
+              </ul>
             </div>
-
           </div>
         </div>
       </div>

@@ -1,4 +1,4 @@
-export type OrderProduct = {
+export interface OrderProduct {
     productId: string;
     name: string;
     description: string;
@@ -8,7 +8,7 @@ export type OrderProduct = {
     location: string
 }
 
-export type Order = {
+export interface Order {
     orderId: string;
     userId: string;
     products: OrderProduct[];

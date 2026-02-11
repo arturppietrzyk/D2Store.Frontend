@@ -47,20 +47,22 @@ export default function HomePage() {
     };
     fetchData();
   }, []);
+
   const filteredProducts = products.filter(product => {
     const matchesSearch = product.name.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesCategory =
       selectedCategoryIds.length === 0 ||
       product.categories?.some(cat => selectedCategoryIds.includes(cat.categoryId));
-
     return matchesSearch && matchesCategory;
   });
+
   const scrollToProducts = () => {
     productsRef.current?.scrollIntoView({
       behavior: 'smooth',
       block: 'start',
     });
   };
+
   const toggleCategory = (id: string) => {
       setSelectedCategoryIds((prev) =>
         prev.includes(id)
@@ -68,6 +70,7 @@ export default function HomePage() {
           : [...prev, id]
       );
     };
+
     const clearFilters = () => setSelectedCategoryIds([]);
 
   return (
@@ -97,7 +100,6 @@ export default function HomePage() {
             >
               All
             </button>
-
             {categories.map((category) => (
               <button
                 key={category.categoryId}

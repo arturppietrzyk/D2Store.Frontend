@@ -29,7 +29,6 @@ function RegisterForm() {
             if (axios.isAxiosError(err)) {
                 const status = err.response?.status;
                 const serverErrorMessage = err.response?.data?.message || "❌ An unexpected error occurred";
-
                 if (status && [400, 403, 404, 500].includes(status)) {
                     setMessage(`❌ ${serverErrorMessage}`);
                 } else {
@@ -38,7 +37,6 @@ function RegisterForm() {
             } else {
                 setMessage("❌ An unexpected error occurred.");
             }
-
             console.error(err);
         }
     }

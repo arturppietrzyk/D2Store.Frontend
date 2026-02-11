@@ -1,4 +1,4 @@
-export type Category = {
+export interface Category {
     categoryId: string;
     name: string;
     addedDate: string;
